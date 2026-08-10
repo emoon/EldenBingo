@@ -46,6 +46,7 @@
             toolStripSeparator2 = new ToolStripSeparator();
             _openMapButton = new ToolStripButton();
             _openExternalBoardToolStripButton = new ToolStripButton();
+            _overlaysToolStripButton = new ToolStripButton();
             toolStripSeparator3 = new ToolStripSeparator();
             _settingsButton = new ToolStripButton();
             _startGameButton = new ToolStripButton();
@@ -132,7 +133,7 @@
             // 
             toolStrip1.AutoSize = false;
             toolStrip1.GripStyle = ToolStripGripStyle.Hidden;
-            toolStrip1.Items.AddRange(new ToolStripItem[] { _connectButton, _disconnectButton, toolStripSeparator1, _createLobbyButton, _joinLobbyButton, _leaveRoomButton, _changeTeamButton, toolStripSeparator2, _openMapButton, _openExternalBoardToolStripButton, toolStripSeparator3, _settingsButton, _startGameButton });
+            toolStrip1.Items.AddRange(new ToolStripItem[] { _connectButton, _disconnectButton, toolStripSeparator1, _createLobbyButton, _joinLobbyButton, _leaveRoomButton, _changeTeamButton, toolStripSeparator2, _openMapButton, _openExternalBoardToolStripButton, _overlaysToolStripButton, toolStripSeparator3, _settingsButton, _startGameButton });
             toolStrip1.Location = new Point(0, 0);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Size = new Size(947, 70);
@@ -245,6 +246,11 @@
             _openExternalBoardToolStripButton.TextAlign = ContentAlignment.BottomCenter;
             _openExternalBoardToolStripButton.TextImageRelation = TextImageRelation.ImageAboveText;
             _openExternalBoardToolStripButton.Click += _openExternalBoardToolStripButton_Click;
+            _overlaysToolStripButton.Name = "_overlaysToolStripButton";
+            _overlaysToolStripButton.Size = new Size(91, 67);
+            _overlaysToolStripButton.Text = "Overlays...";
+            _overlaysToolStripButton.TextAlign = ContentAlignment.BottomCenter;
+            _overlaysToolStripButton.Click += _overlaysToolStripButton_Click;
             // 
             // toolStripSeparator3
             // 
@@ -380,5 +386,6 @@
         private ToolStripSeparator toolStripSeparator3;
         private ToolStripButton _changeTeamButton;
         private ToolStripButton _openExternalBoardToolStripButton;
+        private ToolStripButton _overlaysToolStripButton;
     }
 }

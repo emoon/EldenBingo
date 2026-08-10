@@ -6,7 +6,8 @@ namespace EldenBingo.UI
 {
     internal class ScoreboardControl : ClientUserControl
     {
-        private const int RowPaddingBottom = 3;
+        //Internal because the list overlay panels solve against this row pitch verbatim
+        internal const int RowPaddingBottom = 3;
         private ContextMenuStrip contextMenuStrip1;
         private ToolStripMenuItem changeTeamNameToolStripMenuItem;
         private ToolStripMenuItem showMyTeamToolStripMenuItem;
@@ -33,6 +34,12 @@ namespace EldenBingo.UI
         {
             updateRows(control._lastUpdate?.Scoreboard ?? []);
         }
+
+        /// <summary>
+        /// The last packet's scores, which a list overlay seeds from at spawn. Empty out of a room:
+        /// nothing clears <see cref="_lastUpdate"/>, and <see cref="updateRows"/> already draws nothing there.
+        /// </summary>
+        internal TeamScore[] LastScores => Client?.Room != null ? _lastUpdate?.Scoreboard ?? [] : [];
 
         public override Font Font
         {
@@ -247,8 +254,8 @@ namespace EldenBingo.UI
         internal class ScoreboardRowControl : Control
         {
             private const int PaddingInsideSquare = 4;
-            private const int NameTextMarginLeft = 7;
-            private const float SquareXOffset = 1f;
+            internal const int NameTextMarginLeft = 7;
+            internal const float SquareXOffset = 1f;
 
             public ScoreboardRowControl()
             {

@@ -994,5 +994,53 @@ namespace EldenBingo.Properties {
                 this["Setting"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("[]")]
+        public string OverlayWindowsJson {
+            get {
+                return ((string)(this["OverlayWindowsJson"]));
+            }
+            set {
+                this["OverlayWindowsJson"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RestoreOverlaysOnStartup {
+            get {
+                return ((bool)(this["RestoreOverlaysOnStartup"]));
+            }
+            set {
+                this["RestoreOverlaysOnStartup"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool OverlayColorKeyFallback {
+            get {
+                return ((bool)(this["OverlayColorKeyFallback"]));
+            }
+            set {
+                this["OverlayColorKeyFallback"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool OverlaysAdoptedFromPopout {
+            get {
+                return ((bool)(this["OverlaysAdoptedFromPopout"]));
+            }
+            set {
+                this["OverlaysAdoptedFromPopout"] = value;
+            }
+        }
     }
 }

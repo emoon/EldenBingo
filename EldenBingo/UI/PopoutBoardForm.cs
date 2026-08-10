@@ -5,7 +5,6 @@ namespace EldenBingo.UI
 {
     public partial class PopoutBoardForm : Form
     {
-        enum MouseAction { None, Move, Resize, Opacity, Close }
         private System.Windows.Forms.Timer _mouseHoverTimer;
         private bool _lastMouseInside = false;
         private MouseAction _mouseAction;
@@ -15,7 +14,9 @@ namespace EldenBingo.UI
 
         internal BingoControl BingoControl => bingoControl1;
 
-        private Color ChromaKey = Color.FromArgb(36, 31, 28);
+        //Discarded to transparency by an exact per-pixel match, so an overlay window's keyed
+        //fallback paints the same color
+        internal static readonly Color ChromaKey = Color.FromArgb(36, 31, 28);
 
         public PopoutBoardForm()
         {
@@ -64,6 +65,77 @@ namespace EldenBingo.UI
             {
                 Opacity = Properties.Settings.Default.PopoutOpacity;
             }
+        }
+
+        /// <summary>
+        /// One of the three regions the popout composites. Font values, not a <see cref="Font"/>: the
+        /// form they were measured off is disposed before the caller reads them.
+        /// </summary>
+        internal readonly record struct PopoutRegion(Rectangle Bounds, string FontFamily, FontStyle FontStyle, float FontSize);
+
+        /// <summary>The whole composite. Board carries no font - it draws none.</summary>
+        internal readonly record struct PopoutRegions(Rectangle Board, PopoutRegion Scores, PopoutRegion Timer);
+
+        /// <summary>
+        /// Where the popout's three regions would land if opened right now. Measured off a live form,
+        /// not re-derived: a second copy of the cascading layout arithmetic would drift from it.
+        /// </summary>
+        internal static PopoutRegions Measure(Client? client, ScoreboardControl scoreboard, int[] activeTeams)
+        {
+            //Seeded exactly as OpenPopoutForm does, in that order: the rows arrive after the client,
+            //because updateRows drops everything when there is no room to read a local user from
+            var form = new PopoutBoardForm();
+            try
+            {
+                form.Client = client;
+                form.SetScoreboardFromScoreboard(scoreboard);
+                form.SetActiveTeams(activeTeams);
+                //Genuinely shown, only invisibly: BingoControl first sizes itself in its Load handler, which
+                //nothing short of Show raises. Opacity, not off-screen: the measured location is the window's own.
+                form.Opacity = 0;
+                form.TopMost = false;
+                form.ShowInTaskbar = false;
+                form.Show();
+                return new PopoutRegions(
+                    screenRect(form.bingoControl1),
+                    region(form.scoreboardControl1),
+                    region(form._timerLabel));
+            }
+            finally
+            {
+                //Nulling the client is what unsubscribes the board and the scoreboard; Close is what
+                //raises FormClosed, and with it the rest of the teardown
+                form.Client = null;
+                form.Close();
+                form.Dispose();
+            }
+        }
+
+        private static PopoutRegion region(Control control)
+        {
+            var font = control.Font;
+            return new PopoutRegion(screenRect(control), font.FontFamily.Name, font.Style, font.Size);
+        }
+
+        //Location is relative to the parent's client area, which is exactly what PointToScreen maps
+        private static Rectangle screenRect(Control control)
+        {
+            return new Rectangle(control.Parent!.PointToScreen(control.Location), control.Size);
+        }
+
+        /// <summary>
+        /// The board's letterbox: shrink the box to the board's aspect ratio on whichever axis has
+        /// room to spare. Shared so the classic composite and the board panel cannot drift apart.
+        /// </summary>
+        internal static Size FitToAspectRatio(Size box, float aspectRatio)
+        {
+            var width = box.Width;
+            var height = box.Height;
+            if (height > width / aspectRatio)
+                height = Convert.ToInt32(width / aspectRatio);
+            else
+                width = Convert.ToInt32(height * aspectRatio);
+            return new Size(width, height);
         }
 
         private void updateStatsPanelHeight()
@@ -203,19 +275,10 @@ namespace EldenBingo.UI
 
         private void updateBingoControlSize()
         {
-            var board_max_x = Width;
-            var board_max_y = Height - _buttonPanel.Height - calculateStatsPanelMinSize();
-            if (board_max_y > board_max_x / BingoControl.AspectRatio)
-            {
-                board_max_y = Convert.ToInt32(board_max_x / BingoControl.AspectRatio);
-            }
-            else
-            {
-                board_max_x = Convert.ToInt32(board_max_y * BingoControl.AspectRatio);
-            }
-            _bingoPanelParent.MaximumSize = new Size(board_max_x, board_max_y);
-            _bingoPanelParent.Size = new Size(board_max_x, board_max_y);
-            _fontScaleFactor = board_max_x / 160.0f;
+            var board = FitToAspectRatio(new Size(Width, Height - _buttonPanel.Height - calculateStatsPanelMinSize()), BingoControl.AspectRatio);
+            _bingoPanelParent.MaximumSize = board;
+            _bingoPanelParent.Size = board;
+            _fontScaleFactor = board.Width / 160.0f;
             var emSize = Math.Max(0.01f, 8f * _fontScaleFactor);
             var f = new Font(_timerLabel.Font.FontFamily, emSize, FontStyle.Bold);
             _timerLabel.Font = f;

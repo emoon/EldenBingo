@@ -12,11 +12,13 @@ namespace EldenBingo.UI
         private bool _lastPaused;
         private System.Timers.Timer? _timer;
         private PopoutBoardForm? _popout;
+        private readonly OverlaysController _overlays;
 
         public LobbyControl() : base()
         {
             InitializeComponent();
             _instance = this;
+            _overlays = new OverlaysController(_scoreboardControl, _bingoControl);
             _adminHeight = adminControl1.Height;
 
             listenToSettingsChanged();
@@ -80,6 +82,10 @@ namespace EldenBingo.UI
             _bingoControl.DisconnectHotkeys();
         }
 
+        public void OpenOverlaysManager() => _overlays.OpenOverlaysManager();
+
+        public void RestoreOverlays() => _overlays.RestoreOverlays();
+
         protected override void AddClientListeners()
         {
             if (Client == null)
@@ -103,6 +109,7 @@ namespace EldenBingo.UI
             _bingoControl.Client = Client;
             _clientList.Client = Client;
             _scoreboardControl.Client = Client;
+            _overlays.Client = Client;
             if (adminControl1 != null)
             {
                 adminControl1.Client = Client;
@@ -501,6 +508,7 @@ namespace EldenBingo.UI
                 {
                     _popout.SetTimerLabel(text);
                 }
+                _overlays.SetTimerText(text);
             }
             if (InvokeRequired)
             {

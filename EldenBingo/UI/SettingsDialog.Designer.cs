@@ -50,7 +50,6 @@
             label5 = new Label();
             _fontLinkLabel = new LinkLabel();
             label8 = new Label();
-            colorDialog1 = new ColorDialog();
             groupBox4 = new GroupBox();
             _mapPositionYTextBox = new TextBox();
             label6 = new Label();
@@ -1124,7 +1123,6 @@
         private Label label4;
         private GroupBox groupBox3;
         private Label label5;
-        private ColorDialog colorDialog1;
         private Panel _colorPanel;
         private GroupBox groupBox4;
         private TextBox _mapPositionYTextBox;

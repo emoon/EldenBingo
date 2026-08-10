@@ -18,6 +18,7 @@ This application makes running, administrating, spectating and streaming Elden R
 * Right click to mark squares with stars, visible only to the player marking the square
 * Scroll Wheel up/down over a square allows players or referees to keep track of their progress of a square. This progress can only be seen by the owning player and spectators, but not by opposing players/teams
 * Customize bingo board color/size/font
+* Open separate stream overlay windows for the board, the scores, the team names and the timer, each captured on its own in your streaming software
 
 # Hosting your own server
 Download the regular application and open Settings, and then enable "Host bingo server on launch".  
@@ -94,6 +95,9 @@ If you enable the setting "Show random classes in map", the available starting c
 # AdminSpectators
 As an AdminSpectator, you are basically the referee of the match. You can view the generated bingo board before the game has started, and generate new boards. If you mark a player in the client list, you can perform board actions on behalf of that player, like checking/unchecking squares and incrementing/decrementing the count of a square.  
 ![counters](https://user-images.githubusercontent.com/604653/235781324-d6e7f488-9c25-4920-b6be-682e061e8987.png)  
+
+# Stream overlays
+Press **Overlays...** on the toolbar to open windows that each draw one thing — the board, the scores, the team names or the timer — for your streaming software to capture separately. Read [Streaming with overlay windows](docs/streaming.md) before setting a scene up: two of the OBS settings involved are requirements rather than preferences, and both fail in ways OBS gives you no clue about.
 
 # Settings
 The settings are mostly for the convenience of a streamer, to set up the UI components to the right size and position to be easily captured in the streaming software. You can also enable server hosting from here.

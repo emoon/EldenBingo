@@ -714,6 +714,7 @@ namespace EldenBingo
             tabControl1.SelectedIndex = 0;
             _lobbyControl.HandleCreated -= _lobbyControl_HandleCreated;
             _lobbyControl.Client = _client;
+            _lobbyControl.RestoreOverlays();
         }
 
         private void mainForm_SizeChanged(object? sender, EventArgs e)
@@ -906,6 +907,11 @@ namespace EldenBingo
         private void _openExternalBoardToolStripButton_Click(object sender, EventArgs e)
         {
             _lobbyControl.OpenPopoutForm();
+        }
+
+        private void _overlaysToolStripButton_Click(object sender, EventArgs e)
+        {
+            _lobbyControl.OpenOverlaysManager();
         }
     }
 }

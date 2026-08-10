@@ -14,7 +14,6 @@ namespace EldenBingo.UI
         private string _keywordAlphaLabelInitial;
 
         private List<KeywordColor> _keywordColors;
-        private const string CustomColorDelimiter = ",";
 
         public SettingsDialog()
         {
@@ -58,29 +57,8 @@ namespace EldenBingo.UI
 
         private void _colorPanel_Click(object sender, EventArgs e)
         {
-            colorDialog1.CustomColors = stringToIntArray(Properties.Settings.Default.CustomColors);
-            colorDialog1.Color = _colorPanel.BackColor;
-            if (colorDialog1.ShowDialog(this) == DialogResult.OK)
-            {
-                _colorPanel.BackColor = colorDialog1.Color;
-            }
-            Properties.Settings.Default.CustomColors = intArrayToString(colorDialog1.CustomColors);
-        }
-
-        private string intArrayToString(int[] colors)
-        {
-            return string.Join(CustomColorDelimiter, colors);
-        }
-
-        private int[] stringToIntArray(string str)
-        {
-            var l = new List<int>();
-            foreach (var token in str.Split(CustomColorDelimiter))
-            {
-                if (int.TryParse((string)token, out var c))
-                    l.Add(c);
-            }
-            return l.ToArray();
+            if (ColorPicker.Pick(this, _colorPanel.BackColor) is Color picked)
+                _colorPanel.BackColor = picked;
         }
 
         private void _fontLinkLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
